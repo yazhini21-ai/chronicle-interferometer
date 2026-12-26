@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verification Suite — G1525: Chronicle Interferometer</title>
+  <style>
+    :root {
+      --desk: #19120c;
+      --parchment: #f3e6c8;
+      --ink: #24160d;
+      --ink-soft: #5c422a;
+      --gold: #c89b32;
+      --gold-dark: #7d5916;
+      --rubric: #8f2920;
+      --pass: #1e6045;
+      --pass-bg: #dff2e8;
+      --fail: #9a241c;
+      --fail-bg: #fae1df;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px 18px 40px;
+      background: radial-gradient(circle at 50% 0%, #342419 0%, var(--desk) 75%);
+      color: var(--ink);
+      font-family: Georgia, "Palatino Linotype", serif;
+      min-height: 100vh;
+    }
+    .sheet {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 26px 30px 30px;
+      background: radial-gradient(circle at 50% 25%, #fbf3df 0%, var(--parchment) 72%, #dfcaa0 100%);
+      border: 3px solid var(--gold-dark);
+      outline: 2px solid rgba(143, 41, 32, 0.5);
+      outline-offset: -8px;
+      border-radius: 6px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65);
+    }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      border-bottom: 2px solid rgba(125, 89, 22, 0.45);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 24px;
+      color: var(--ink);
+    }
+    .sub {
+      margin: 4px 0 0;
+      font-size: 13px;
+      font-style: italic;
+      color: var(--ink-soft);
+    }
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .badge {
+      padding: 6px 12px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 0.08em;
+    }
+    .badge.pass { background: var(--pass); color: #f1fff7; }
+    .badge.fail { background: var(--fail); color: #fff1ef; }
+    a.btn, button.btn {
+      text-decoration: none;
+      appearance: none;
+      border: 1.5px solid var(--gold-dark);
+      background: linear-gradient(180deg, #b3382d 0%, var(--rubric) 100%);
+      color: #fff6df;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 7px 14px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    a.btn.secondary {
+      background: linear-gradient(180deg, #f8edd3 0%, #dfca9f 100%);
+      color: var(--ink);
+    }
+    .summary {
+      font-size: 15px;
+      font-weight: bold;
+      margin: 0 0 14px;
+      color: var(--ink);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      background: rgba(255, 250, 236, 0.55);
+      border: 1px solid rgba(125, 89, 22, 0.35);
+    }
+    th, td {
+      padding: 9px 10px;
+      border-bottom: 1px solid rgba(125, 89, 22, 0.2);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-soft);
+      background: rgba(200, 155, 50, 0.14);
+    }
+    .pill {
+      display: inline-block;
+      min-width: 48px;
+      text-align: center;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 10.5px;
+      font-weight: bold;
+      letter-spacing: 0.05em;
+    }
+    .pill.pass { background: var(--pass-bg); color: var(--pass); border: 1px solid #8cc7ac; }
+    .pill.fail { background: var(--fail-bg); color: var(--fail); border: 1px solid #df9b96; }
+    .col-group { white-space: nowrap; color: var(--ink-soft); font-style: italic; }
+    .col-ms { white-space: nowrap; text-align: right; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+    .err-msg {
+      margin-top: 4px;
+      color: var(--fail);
+      font-size: 12px;
+      font-family: Consolas, monospace;
+    }
+    tr.row-fail td { background: rgba(154, 36, 28, 0.06); }
+  </style>
+</head>
+<body>
+  <main class="sheet">
+    <header class="top">
+      <div>
+        <h1>Verification Suite · G1525</h1>
+        <p class="sub">Chronicle Interferometer — automated browser checks for waves, tides, lockouts, states, and canvas rendering.</p>
+      </div>
+      <div class="actions">
+        <span class="badge pass" id="verifyStatus">RUNNING…</span>
+        <button class="btn" id="btnRerun" type="button">Re-run</button>
+        <a class="btn secondary" href="index.html">Open Game</a>
+      </div>
+    </header>
+
+    <p class="summary" id="verifySummary">Executing automated assertions…</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:74px;">Status</th>
+          <th style="width:130px;">Suite</th>
+          <th>Assertion</th>
+          <th style="width:78px; text-align:right;">Time</th>
+        </tr>
+      </thead>
+      <tbody id="verifyResults"></tbody>
+    </table>
+  </main>
+
+  <script src="src/namespace.js"></script>
+  <script src="src/wave.js"></script>
+  <script src="src/tide.js"></script>
+  <script src="src/levels.js"></script>
+  <script src="src/state.js"></script>
+  <script src="src/particles.js"></script>
+  <script src="src/audio.js"></script>
+  <script src="src/textures.js"></script>
+  <script src="src/render-marginalia.js"></script>
+  <script src="src/render-channels.js"></script>
+  <script src="src/render-devices.js"></script>
+  <script src="src/render-tide.js"></script>
+  <script src="src/renderer.js"></script>
+  <script src="src/input.js"></script>
+  <script src="tests/verify.js"></script>
+  <script>
+    document.getElementById('btnRerun').addEventListener('click', function () {
+      window.Chronicle.verify.renderReport();
+    });
+  </script>
+</body>
+</html>
