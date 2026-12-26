@@ -110,8 +110,8 @@
       assert(st.timeLimit < 55, 'Level 2 time limit must be tighter than Level 1');
       assert(st.splitters[0].submergesOnTide === false, 'Lane I upper splitter S1 stays dry');
       assert(st.splitters[1].submergesOnTide === true, 'Lane I siphon S2 submerges');
-      assert(st.splitters[2].submergesOnTide === true, 'Lane II east S3 submerges');
-      assert(st.splitters[3].submergesOnTide === true, 'Lane II west S4 submerges');
+      assert(st.splitters[2].submergesOnTide === true, 'Lane II west S3 submerges');
+      assert(st.splitters[3].submergesOnTide === true, 'Lane II east S4 submerges');
     });
 
     test('Level 2 cancels both lanes independently and wins when both seal', 'Level 2', function () {
@@ -128,9 +128,9 @@
       assert(st.targets[1].sealed === false, 'Seal II should not be sealed yet');
       assert(st.phase === PHASES.PLAYING, 'Game must keep playing until both lanes seal');
 
-      // Solve Lane II: R2(0) + S3(180) + S4(90) = 270 vs L2(90) => Δφ = 180°
-      Chronicle.state.setSplitterPosition(st, st.splitterMap.S3, 2);
-      Chronicle.state.setSplitterPosition(st, st.splitterMap.S4, 1);
+      // Solve Lane II: R2(0) + S4(180) + S3(90) = 270 vs L2(90) => Δφ = 180°
+      Chronicle.state.setSplitterPosition(st, st.splitterMap.S4, 2);
+      Chronicle.state.setSplitterPosition(st, st.splitterMap.S3, 1);
       assert(st.targets[1].interference.isCanceled === true, 'Lane II must cancel');
 
       Chronicle.state.advanceBy(st, st.level.sealDuration + 0.3);
@@ -190,15 +190,20 @@
 
     test('Level 1 lower lever locks underwater on tide and pins aligned waves', 'Lever Lockout', function () {
       var st = Chronicle.state.createState(0, PHASES.PLAYING);
-      // Pre-align before tide hits
+      // Keep unsealed until right before tide hits so the game does not win early
+      Chronicle.state.advanceBy(st, 9.6);
       Chronicle.state.setSplitterPosition(st, st.splitterMap.S1, 1);
       Chronicle.state.setSplitterPosition(st, st.splitterMap.S2, 1);
-      st.targets[0].sealProgress = 0; // Reset just to verify sealing continues underwater
-      Chronicle.state.advanceBy(st, 10.2);
+      assert(st.targets[0].interference.isCanceled === true, 'Level 1 aligned before tide');
+
+      // Cross 10.0s into high tide while Target I is still sealing
+      Chronicle.state.advanceBy(st, 0.6); // t = 10.2s
       assert(st.tide.isHigh === true, 'Level 1 tide active at 10.2s');
       assert(Chronicle.tide.isLeverLocked(st.splitterMap.S2, st.tide) === true, 'Level 1 S2 locked');
       var attempt = Chronicle.state.shiftSplitter(st, st.splitterMap.S2, 1);
       assert(attempt.ok === false && attempt.reason === 'submerged', 'Level 1 S2 rejects shift underwater');
+      assert(st.targets[0].interference.isCanceled === true, 'Aligned underwater lever keeps wave canceled');
+      assert(st.targets[0].sealProgress > 0.25, 'Sealing progresses smoothly underwater');
     });
 
     // ---------- Marginalia Ink Lose State, Pause, Restart ----------
@@ -244,7 +249,8 @@
       assert(st.tide.elapsed === 0 && st.tide.isHigh === false, 'Tide resets to dry low tide');
       assert(st.splitterMap.S1.index === 0, 'S1 resets to initial index 0');
       assert(st.splitterMap.S2.index === 0, 'S2 resets to initial index 0');
-      assert(st.splitterMap.S3.index === 1, 'S3 resets to initial index 1');
+      assert(st.splitterMap.S3.index === 0, 'S3 resets to initial index 0');
+      assert(st.splitterMap.S4.index === 1, 'S4 resets to initial index 1');
       assert(st.targets[0].sealed === false && st.targets[0].sealProgress === 0, 'Seal I resets');
       assert(st.stats.shifts === 0 && st.stats.blockedTaps === 0, 'Stats reset');
     });
@@ -279,7 +285,7 @@
       var st2 = Chronicle.state.createState(1, PHASES.PLAYING);
       Chronicle.state.advanceBy(st2, 10.5); // Render high-tide state!
       Chronicle.renderer.renderFrame(ctx, st2, ps);
-      var px2 = ctx.getImageData(722, 432, 1, 1).data;
+      var px2 = ctx.getImageData(718, 422, 1, 1).data;
       assert(px2[3] === 255, 'Level 2 submerged lever pixel must be opaque');
     });
 
