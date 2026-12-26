@@ -117,8 +117,12 @@
         return;
       }
 
+      // Let native button/link Enter & Space clicks run once without double-firing
+      var targetTag = evt.target && evt.target.tagName ? evt.target.tagName.toUpperCase() : '';
+      var isInteractiveEl = targetTag === 'BUTTON' || targetTag === 'A';
+
       // Quick start or advance from Title / Win / Lose screens
-      if (key === 'Enter' || key === ' ') {
+      if (!isInteractiveEl && (key === 'Enter' || key === ' ')) {
         if (state.phase === PHASES.TITLE) {
           evt.preventDefault();
           Chronicle.state.startGame(state, state.levelIndex);
