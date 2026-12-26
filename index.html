@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>G1525: Chronicle Interferometer</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Illuminated HUD -->
+    <header class="hud-bar" role="banner">
+      <div class="hud-brand">
+        <div class="hud-crest" aria-hidden="true">G</div>
+        <div class="hud-title-wrap">
+          <div class="hud-title">Chronicle Interferometer</div>
+          <div class="hud-subtitle" id="hudFolioLabel">Folio I · The First Confluence</div>
+        </div>
+      </div>
+
+      <div class="hud-metrics">
+        <div class="hud-group" aria-label="Targets sealed">
+          <span class="hud-label">Seals</span>
+          <div class="seal-dots" id="hudSealDots"></div>
+          <span class="hud-value" id="hudSealCount">0 / 1</span>
+        </div>
+
+        <div class="hud-group" aria-label="Water tide cycle">
+          <span class="hud-label" id="hudTideLabel">Tide</span>
+          <div class="meter-wrap">
+            <div class="meter-track"><div class="meter-fill tide" id="hudTideBar"></div></div>
+            <span class="hud-value" id="hudTideValue">10s</span>
+          </div>
+        </div>
+
+        <div class="hud-group" aria-label="Marginalia ink remaining">
+          <span class="hud-label">Ink</span>
+          <div class="meter-wrap">
+            <div class="meter-track"><div class="meter-fill ink" id="hudInkBar"></div></div>
+            <span class="hud-value" id="hudInkValue">01:05</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="hud-actions" aria-label="Game controls">
+        <button class="hud-btn active" id="btnLevel1" type="button" title="Load Folio I (Tutorial)">I</button>
+        <button class="hud-btn" id="btnLevel2" type="button" title="Load Folio II (Twin Aqueducts)">II</button>
+        <button class="hud-btn" id="btnMute" type="button" title="Toggle Sound (M)">SFX</button>
+        <button class="hud-btn" id="btnPause" type="button" title="Pause (P)">Pause</button>
+        <button class="hud-btn" id="btnRestart" type="button" title="Instant Restart (R)">Restart</button>
+      </nav>
+    </header>
+
+    <!-- Single-Screen Canvas Stage -->
+    <main class="stage-wrap">
+      <canvas id="gameCanvas" class="manuscript-canvas" width="1200" height="680" aria-label="Chronicle Interferometer game canvas"></canvas>
+
+      <!-- Title Overlay -->
+      <section class="overlay" id="overlayTitle" aria-modal="true" role="dialog" aria-labelledby="titleHeading">
+        <div class="folio-card">
+          <div class="card-seal">§</div>
+          <div class="card-kicker">Manuscript G1525</div>
+          <h1 class="card-title" id="titleHeading">Chronicle Interferometer</h1>
+          <p class="card-copy">
+            Shift brass wave-splitters to oppose crest against trough until each aqueduct basin stills to mirror silence and accepts its gold seal.
+          </p>
+          <div class="card-rules">
+            <div class="rule-chip"><strong>180° Cancel</strong>Align opposing ripples to pour gold seals.</div>
+            <div class="rule-chip"><strong>10s Water Rise</strong>Submerged lower levers lock temporarily.</div>
+            <div class="rule-chip"><strong>Fading Ink</strong>Complete folios before marginalia vanishes.</div>
+          </div>
+          <div class="card-actions">
+            <button class="btn-primary" id="btnPlayLevel1" type="button">Play Folio I (Tutorial)</button>
+            <button class="btn-secondary" id="btnPlayLevel2" type="button">Play Folio II (Twin Lanes)</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pause Overlay -->
+      <section class="overlay hidden" id="overlayPause" aria-modal="true" role="dialog" aria-labelledby="pauseHeading">
+        <div class="folio-card">
+          <div class="card-seal">II</div>
+          <div class="card-kicker">Quill Resting</div>
+          <h2 class="card-title" id="pauseHeading">Chronicle Paused</h2>
+          <p class="card-copy">
+            The water cistern and fading marginalia ink await your return.
+          </p>
+          <div class="card-actions">
+            <button class="btn-primary" id="btnResume" type="button">Resume</button>
+            <button class="btn-secondary" id="btnPauseRestart" type="button">Restart Folio</button>
+            <button class="btn-secondary" id="btnPauseTitle" type="button">Title</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Win Overlay -->
+      <section class="overlay hidden" id="overlayWin" aria-modal="true" role="dialog" aria-labelledby="winHeading">
+        <div class="folio-card">
+          <div class="card-seal gold">✓</div>
+          <div class="card-kicker" id="winKicker">Folio I Preserved</div>
+          <h2 class="card-title" id="winHeading">Chronicle Sealed!</h2>
+          <p class="card-copy" id="winCopy">Opposing ripples canceled in golden silence.</p>
+          <div class="card-stats">
+            <div class="stat-item"><span>Ink Left</span><strong id="winTimeLeft">00:42</strong></div>
+            <div class="stat-item"><span>Tides</span><strong id="winCycles">0</strong></div>
+            <div class="stat-item"><span>Shifts</span><strong id="winShifts">2</strong></div>
+          </div>
+          <div class="card-actions">
+            <button class="btn-primary" id="btnNextLevel" type="button">Proceed to Folio II</button>
+            <button class="btn-secondary" id="btnWinReplay" type="button">Replay Folio</button>
+            <button class="btn-secondary" id="btnWinTitle" type="button">Title</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Lose Overlay -->
+      <section class="overlay hidden" id="overlayLose" aria-modal="true" role="dialog" aria-labelledby="loseHeading">
+        <div class="folio-card">
+          <div class="card-seal faded">✕</div>
+          <div class="card-kicker" id="loseKicker">Marginalia Exhausted</div>
+          <h2 class="card-title" id="loseHeading">Chronicle Faded</h2>
+          <p class="card-copy" id="loseCopy">The ink dissolved before every basin could be stamped.</p>
+          <div class="card-stats">
+            <div class="stat-item"><span>Sealed</span><strong id="loseSeals">0 / 1</strong></div>
+            <div class="stat-item"><span>Tides</span><strong id="loseCycles">0</strong></div>
+            <div class="stat-item"><span>Blocked</span><strong id="loseBlocked">0</strong></div>
+          </div>
+          <div class="card-actions">
+            <button class="btn-primary" id="btnRetry" type="button">Retry Folio</button>
+            <button class="btn-secondary" id="btnLoseTitle" type="button">Title</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Guided Tutorial & Keyboard Legend Strip -->
+    <footer class="footer-bar">
+      <div class="tutorial-hint" id="tutorialHint">Click a splitter or use keyboard arrows to align opposing waves.</div>
+      <div class="key-legend">
+        <kbd>1–4</kbd>/<kbd>Tab</kbd> Select ·
+        <kbd>←</kbd><kbd>→</kbd>/<kbd>Space</kbd> Shift ·
+        <kbd>P</kbd> Pause ·
+        <kbd>R</kbd> Restart ·
+        <kbd>M</kbd> Mute
+      </div>
+    </footer>
+  </div>
+
+  <!-- Modular vanilla JS scripts (no external dependencies or CDN) -->
+  <script src="src/namespace.js"></script>
+  <script src="src/wave.js"></script>
+  <script src="src/tide.js"></script>
+  <script src="src/levels.js"></script>
+  <script src="src/state.js"></script>
+  <script src="src/particles.js"></script>
+  <script src="src/audio.js"></script>
+  <script src="src/textures.js"></script>
+  <script src="src/render-marginalia.js"></script>
+  <script src="src/render-channels.js"></script>
+  <script src="src/render-devices.js"></script>
+  <script src="src/render-tide.js"></script>
+  <script src="src/renderer.js"></script>
+  <script src="src/input.js"></script>
+  <script src="src/ui.js"></script>
+  <script src="src/main.js"></script>
+</body>
+</html>
