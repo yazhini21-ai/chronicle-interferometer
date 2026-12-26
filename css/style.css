@@ -123,6 +123,7 @@ html, body {
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: #ccb58c;
+  white-space: nowrap;
 }
 
 .seal-dots {
@@ -500,10 +501,38 @@ html, body {
   .hud-subtitle {
     display: none;
   }
+  .hud-metrics {
+    gap: 8px;
+  }
   .meter-track {
-    width: 58px;
+    width: 50px;
   }
   .key-legend {
     display: none;
+  }
+}
+
+@media (max-width: 790px) {
+  .hud-bar {
+    gap: 6px;
+    padding: 4px 8px;
+  }
+  .hud-title-wrap {
+    display: none;
+  }
+  .hud-group {
+    padding: 3px 6px;
+    gap: 5px;
+  }
+  .meter-track {
+    width: 36px;
+  }
+  .hud-value {
+    min-width: 34px;
+    font-size: 11px;
+  }
+  .hud-btn {
+    padding: 4px 7px;
+    font-size: 10.5px;
   }
 }
