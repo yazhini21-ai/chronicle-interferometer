@@ -1,0 +1,13 @@
+# OS / Editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+
+# Node / temporary artifacts (none required, kept clean)
+node_modules/
+*.log
+tmp/
+.cache/
