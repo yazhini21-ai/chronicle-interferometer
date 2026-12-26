@@ -13,12 +13,12 @@
 
   function getNotchAngle(posIndex, count) {
     if (count === 2) {
-      return posIndex === 0 ? -Math.PI * 0.72 : -Math.PI * 0.28;
+      return posIndex === 0 ? -Math.PI * 0.67 : -Math.PI * 0.33;
     }
     if (count === 3) {
-      return -Math.PI * 0.8 + (posIndex / 2) * (Math.PI * 0.6);
+      return -Math.PI * 0.72 + (posIndex / 2) * (Math.PI * 0.44);
     }
-    return -Math.PI * 0.82 + (posIndex / Math.max(1, count - 1)) * (Math.PI * 0.64);
+    return -Math.PI * 0.76 + (posIndex / Math.max(1, count - 1)) * (Math.PI * 0.52);
   }
 
   function getNotchCoords(splitter, posIndex) {
@@ -94,12 +94,21 @@
       ctx.textBaseline = 'middle';
       ctx.fillText(splitter.positions[i].roman, nc.x, nc.y + 0.5);
 
-      // Tiny phase shift annotation outside each notch
-      var lx = x + Math.cos(nc.angle) * 58;
-      var ly = y + Math.sin(nc.angle) * 58;
-      ctx.fillStyle = active ? PAL.rubric : PAL.inkMid;
-      ctx.font = active ? 'bold 10px Georgia, "Times New Roman", serif' : '10px Georgia, "Times New Roman", serif';
-      ctx.fillText(splitter.positions[i].note, lx, ly);
+      // High-contrast parchment pill behind notch shift annotation
+      var lx = x + Math.cos(nc.angle) * 60;
+      var ly = y + Math.sin(nc.angle) * 60;
+      var noteText = splitter.positions[i].note;
+      ctx.font = active ? 'bold 9.5px Georgia, "Times New Roman", serif' : '9.5px Georgia, "Times New Roman", serif';
+      var nw = ctx.measureText(noteText).width + 8;
+      ctx.fillStyle = active ? 'rgba(255, 245, 214, 0.96)' : 'rgba(244, 232, 202, 0.92)';
+      ctx.fillRect(lx - nw * 0.5, ly - 7, nw, 14);
+      ctx.strokeStyle = active ? PAL.rubric : 'rgba(91, 67, 25, 0.35)';
+      ctx.lineWidth = active ? 1 : 0.8;
+      ctx.strokeRect(lx - nw * 0.5, ly - 7, nw, 14);
+      ctx.fillStyle = active ? PAL.rubric : PAL.inkDark;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(noteText, lx, ly + 0.5);
     }
 
     // Splitter body shadow

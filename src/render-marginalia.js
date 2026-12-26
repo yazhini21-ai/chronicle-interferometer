@@ -118,20 +118,20 @@
     ctx.stroke();
     ctx.setLineDash([]);
 
-    // Small engraved plaque label on the left end of the tide mark
+    // Small engraved plaque label positioned cleanly ABOVE the tide line
     var label = warning ? 'TIDE RISING!' : (high ? 'AQVA ALTA — LOCKED' : 'AQVA ALTA MARK');
     var pw = warning ? 108 : (high ? 148 : 122);
     ctx.fillStyle = warning ? '#f6ded9' : (high ? '#dceef0' : PAL.parchmentLight);
-    ctx.fillRect(VIEW.MARGIN_LEFT + 18, y - 11, pw, 20);
-    ctx.strokeStyle = warning ? PAL.rubricBright : (high ? PAL.waterDeep : 'rgba(45, 108, 120, 0.5)');
-    ctx.lineWidth = 1;
-    ctx.strokeRect(VIEW.MARGIN_LEFT + 18, y - 11, pw, 20);
+    ctx.fillRect(VIEW.MARGIN_LEFT + 18, y - 26, pw, 19);
+    ctx.strokeStyle = warning ? PAL.rubricBright : (high ? PAL.waterDeep : 'rgba(45, 108, 120, 0.55)');
+    ctx.lineWidth = 1.1;
+    ctx.strokeRect(VIEW.MARGIN_LEFT + 18, y - 26, pw, 19);
 
     ctx.fillStyle = warning ? PAL.rubric : PAL.waterDeep;
     ctx.font = 'bold 9.5px Georgia, "Times New Roman", serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(label, VIEW.MARGIN_LEFT + 18 + pw * 0.5, y - 0.5);
+    ctx.fillText(label, VIEW.MARGIN_LEFT + 18 + pw * 0.5, y - 16);
 
     ctx.restore();
   }

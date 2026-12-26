@@ -101,11 +101,16 @@
       var tx = math.clamp(toast.x, VIEW.MARGIN_LEFT + tw * 0.5 + 8, VIEW.MARGIN_RIGHT - tw * 0.5 - 8);
       var ty = toast.y;
 
-      ctx.fillStyle = 'rgba(38, 24, 15, 0.88)';
-      ctx.fillRect(tx - tw * 0.5, ty - 12, tw, 24);
+      ctx.save();
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.45)';
+      ctx.shadowBlur = 8;
+      ctx.shadowOffsetY = 2;
+      ctx.fillStyle = 'rgba(28, 18, 10, 0.94)';
+      ctx.fillRect(tx - tw * 0.5, ty - 13, tw, 26);
+      ctx.restore();
       ctx.strokeStyle = toast.color || PAL.goldBright;
-      ctx.lineWidth = 1.3;
-      ctx.strokeRect(tx - tw * 0.5, ty - 12, tw, 24);
+      ctx.lineWidth = 1.6;
+      ctx.strokeRect(tx - tw * 0.5, ty - 13, tw, 26);
 
       ctx.fillStyle = toast.color || PAL.goldBright;
       ctx.textAlign = 'center';
