@@ -176,10 +176,10 @@
       sealDuration: 2.3,
       marginaliaHeading: 'LIBER II · AQUAEDUCTUS GEMINI',
       emitters: [
-        { id: 'L1', x: 248, y: 214, label: 'FONS I-A', basePhase: 0, side: 'left' },
-        { id: 'R1', x: 952, y: 214, label: 'FONS I-B', basePhase: 270, side: 'right' },
-        { id: 'L2', x: 248, y: 528, label: 'FONS II-A', basePhase: 90, side: 'left' },
-        { id: 'R2', x: 952, y: 528, label: 'FONS II-B', basePhase: 0, side: 'right' }
+        { id: 'L1', x: 248, y: 196, label: 'FONS I-A', basePhase: 0, side: 'left' },
+        { id: 'R1', x: 952, y: 196, label: 'FONS I-B', basePhase: 270, side: 'right' },
+        { id: 'L2', x: 248, y: 570, label: 'FONS II-A', basePhase: 90, side: 'left' },
+        { id: 'R2', x: 952, y: 570, label: 'FONS II-B', basePhase: 0, side: 'right' }
       ],
       splitters: [
         {
@@ -187,7 +187,7 @@
           keyHint: '1',
           label: 'LANE I UPPER',
           x: 842,
-          y: 214,
+          y: 196,
           initialIndex: 0,
           submergesOnTide: false,
           positions: [
@@ -200,8 +200,8 @@
           id: 'S2',
           keyHint: '2',
           label: 'LANE I SIPHON',
-          x: 722,
-          y: 432,
+          x: 718,
+          y: 422,
           initialIndex: 0,
           submergesOnTide: true,
           positions: [
@@ -212,28 +212,28 @@
         {
           id: 'S3',
           keyHint: '3',
+          label: 'LANE II WEST',
+          x: 716,
+          y: 570,
+          initialIndex: 0,
+          submergesOnTide: true,
+          positions: [
+            { roman: 'I', shiftDeg: 0, note: '+0°' },
+            { roman: 'II', shiftDeg: 90, note: '+90°' }
+          ]
+        },
+        {
+          id: 'S4',
+          keyHint: '4',
           label: 'LANE II EAST',
           x: 856,
-          y: 528,
+          y: 570,
           initialIndex: 1,
           submergesOnTide: true,
           positions: [
             { roman: 'I', shiftDeg: 0, note: '+0°' },
             { roman: 'II', shiftDeg: 90, note: '+90°' },
             { roman: 'III', shiftDeg: 180, note: '+180°' }
-          ]
-        },
-        {
-          id: 'S4',
-          keyHint: '4',
-          label: 'LANE II WEST',
-          x: 716,
-          y: 528,
-          initialIndex: 0,
-          submergesOnTide: true,
-          positions: [
-            { roman: 'I', shiftDeg: 0, note: '+0°' },
-            { roman: 'II', shiftDeg: 90, note: '+90°' }
           ]
         }
       ],
@@ -243,7 +243,7 @@
           roman: 'I',
           label: 'SEAL I',
           x: 562,
-          y: 214,
+          y: 196,
           leftBasePhase: 0,
           rightBasePhase: 270,
           leftSplitters: [],
@@ -254,11 +254,11 @@
           roman: 'II',
           label: 'SEAL II',
           x: 562,
-          y: 528,
+          y: 570,
           leftBasePhase: 90,
           rightBasePhase: 0,
           leftSplitters: [],
-          rightSplitters: ['S3', 'S4']
+          rightSplitters: ['S4', 'S3']
         }
       ],
       channels: [
@@ -270,8 +270,8 @@
           phaseSplitters: [],
           basePhase: 0,
           points: [
-            { x: 248, y: 214 },
-            { x: 562, y: 214 }
+            { x: 248, y: 196 },
+            { x: 562, y: 196 }
           ]
         },
         {
@@ -281,8 +281,8 @@
           phaseSplitters: [],
           basePhase: 270,
           points: [
-            { x: 952, y: 214 },
-            { x: 842, y: 214 }
+            { x: 952, y: 196 },
+            { x: 842, y: 196 }
           ]
         },
         {
@@ -292,10 +292,10 @@
           phaseSplitters: ['S1'],
           basePhase: 270,
           points: [
-            { x: 842, y: 214 },
-            { x: 778, y: 214 },
-            { x: 778, y: 432 },
-            { x: 722, y: 432 }
+            { x: 842, y: 196 },
+            { x: 778, y: 196 },
+            { x: 778, y: 422 },
+            { x: 718, y: 422 }
           ]
         },
         {
@@ -305,10 +305,10 @@
           phaseSplitters: ['S1', 'S2'],
           basePhase: 270,
           points: [
-            { x: 722, y: 432 },
-            { x: 656, y: 432 },
-            { x: 656, y: 214 },
-            { x: 562, y: 214 }
+            { x: 718, y: 422 },
+            { x: 656, y: 422 },
+            { x: 656, y: 196 },
+            { x: 562, y: 196 }
           ]
         },
         // Lane II — Lower Cistern Duct (fully submerged during high tide)
@@ -319,8 +319,8 @@
           phaseSplitters: [],
           basePhase: 90,
           points: [
-            { x: 248, y: 528 },
-            { x: 562, y: 528 }
+            { x: 248, y: 570 },
+            { x: 562, y: 570 }
           ]
         },
         {
@@ -330,30 +330,30 @@
           phaseSplitters: [],
           basePhase: 0,
           points: [
-            { x: 952, y: 528 },
-            { x: 856, y: 528 }
+            { x: 952, y: 570 },
+            { x: 856, y: 570 }
           ]
         },
         {
           id: 'C2_R_MID',
           targetId: 'T2',
           side: 'right',
-          phaseSplitters: ['S3'],
+          phaseSplitters: ['S4'],
           basePhase: 0,
           points: [
-            { x: 856, y: 528 },
-            { x: 716, y: 528 }
+            { x: 856, y: 570 },
+            { x: 716, y: 570 }
           ]
         },
         {
           id: 'C2_R_FINAL',
           targetId: 'T2',
           side: 'right',
-          phaseSplitters: ['S3', 'S4'],
+          phaseSplitters: ['S4', 'S3'],
           basePhase: 0,
           points: [
-            { x: 716, y: 528 },
-            { x: 562, y: 528 }
+            { x: 716, y: 570 },
+            { x: 562, y: 570 }
           ]
         }
       ],

@@ -18,9 +18,9 @@
     FOLIO_TOP: 26,
     FOLIO_BOTTOM: 654,
     HEADER_BOTTOM: 92,
-    TIDE_MARK_Y: 386,
+    TIDE_MARK_Y: 374,
     TIDE_LOW_Y: 632,
-    TIDE_HIGH_Y: 386
+    TIDE_HIGH_Y: 374
   };
 
   // Core simulation constants
